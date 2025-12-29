@@ -4,66 +4,69 @@ import { MapPin, Briefcase, GraduationCap } from 'lucide-react';
 
 const About = () => {
   return (
-    <section id="about" className="section-container" style={{ background: 'var(--bg-page)' }}>
+    <section id="about" className="section-container">
+      <div className="section-number">01</div>
       <div className="container">
-        <h2 className="heading-2" style={{ marginBottom: '48px', color: 'var(--text-primary)' }}>
+        <div className="japanese-text" style={{ marginBottom: '16px' }}>プロフィール</div>
+        <h2 className="neon-heading" style={{ marginBottom: '60px' }}>
           ABOUT ME
         </h2>
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '40px' }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-              <MapPin size={20} color="var(--brand-primary)" />
-              <span className="caption" style={{ color: 'var(--text-secondary)' }}>LOCATION</span>
+          <div className="cyber-card">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+              <MapPin size={24} color="var(--neon-pink)" />
+              <span style={{ color: 'var(--neon-cyan)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Location</span>
             </div>
-            <p className="body-medium" style={{ marginBottom: '32px' }}>{personalInfo.location}</p>
-            
-            <p className="body-medium" style={{ lineHeight: '1.6', color: 'var(--text-secondary)' }}>
+            <p style={{ fontSize: '1.2rem', color: 'var(--neon-pink)', marginBottom: '24px', fontWeight: 600 }}>
+              {personalInfo.location}
+            </p>
+            <p className="cyber-text">
               {personalInfo.bio}
             </p>
           </div>
           
           <div>
-            <div style={{ marginBottom: '32px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                <Briefcase size={20} color="var(--brand-primary)" />
-                <span className="caption" style={{ color: 'var(--text-secondary)' }}>EXPERIENCE</span>
+            <div className="cyber-card" style={{ marginBottom: '32px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+                <Briefcase size={24} color="var(--neon-cyan)" />
+                <span style={{ color: 'var(--neon-cyan)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Experience</span>
               </div>
               {experience.map((exp) => (
-                <div key={exp.id} style={{ marginBottom: '16px' }}>
-                  <h3 className="heading-5" style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>
+                <div key={exp.id}>
+                  <h3 style={{ fontSize: '1.3rem', color: 'var(--text-primary)', marginBottom: '8px', fontWeight: 700 }}>
                     {exp.title}
                   </h3>
-                  <p className="body-small" style={{ color: 'var(--brand-primary)', marginBottom: '4px' }}>
+                  <p style={{ color: 'var(--neon-pink)', marginBottom: '8px', fontWeight: 600 }}>
                     {exp.company}
                   </p>
-                  <p className="caption" style={{ marginBottom: '8px' }}>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     {exp.period}
                   </p>
-                  <p className="body-small" style={{ lineHeight: '1.5' }}>
+                  <p className="cyber-text" style={{ fontSize: '1rem' }}>
                     {exp.description}
                   </p>
                 </div>
               ))}
             </div>
             
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                <GraduationCap size={20} color="var(--brand-primary)" />
-                <span className="caption" style={{ color: 'var(--text-secondary)' }}>EDUCATION</span>
+            <div className="cyber-card">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+                <GraduationCap size={24} color="var(--neon-purple)" />
+                <span style={{ color: 'var(--neon-cyan)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Education</span>
               </div>
               {education.map((edu) => (
                 <div key={edu.id}>
-                  <h3 className="heading-5" style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>
+                  <h3 style={{ fontSize: '1.3rem', color: 'var(--text-primary)', marginBottom: '8px', fontWeight: 700 }}>
                     {edu.degree}
                   </h3>
-                  <p className="body-small" style={{ color: 'var(--brand-primary)', marginBottom: '4px' }}>
+                  <p style={{ color: 'var(--neon-purple)', marginBottom: '8px', fontWeight: 600 }}>
                     {edu.institution}
                   </p>
-                  <p className="caption" style={{ marginBottom: '4px' }}>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     {edu.period}
                   </p>
-                  <p className="body-small">
+                  <p style={{ color: 'var(--neon-cyan)', fontWeight: 600 }}>
                     CGPA: {edu.cgpa}
                   </p>
                 </div>

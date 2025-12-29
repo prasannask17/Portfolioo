@@ -10,49 +10,78 @@ const Projects = () => {
     : projects;
   
   return (
-    <section id="projects" className="section-container" style={{ background: 'var(--bg-page)' }}>
+    <section id="projects" className="section-container">
+      <div className="section-number">03</div>
       <div className="container">
-        <h2 className="heading-2" style={{ marginBottom: '32px', color: 'var(--text-primary)' }}>
-          FEATURED PROJECTS
+        <div className="japanese-text" style={{ marginBottom: '16px' }}>プロジェクト</div>
+        <h2 className="neon-heading" style={{ marginBottom: '40px' }}>
+          FEATURED WORK
         </h2>
         
-        <div style={{ display: 'flex', gap: '16px', marginBottom: '48px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '20px', marginBottom: '60px', flexWrap: 'wrap', justifyContent: 'center' }}>
           <button
             onClick={() => setFilter('all')}
-            className={filter === 'all' ? 'btn-primary' : 'btn-secondary'}
-            style={{ minWidth: '120px' }}
+            className={filter === 'all' ? 'neon-btn-primary' : 'neon-btn-secondary'}
+            style={{ minWidth: '150px' }}
           >
-            ALL PROJECTS
+            All Projects
           </button>
           <button
             onClick={() => setFilter('featured')}
-            className={filter === 'featured' ? 'btn-primary' : 'btn-secondary'}
-            style={{ minWidth: '120px' }}
+            className={filter === 'featured' ? 'neon-btn-primary' : 'neon-btn-secondary'}
+            style={{ minWidth: '150px' }}
           >
-            FEATURED
+            Featured
           </button>
         </div>
         
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', gap: '32px' }}>
-          {filteredProjects.map((project) => (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', gap: '40px' }}>
+          {filteredProjects.map((project, index) => (
             <div key={project.id} className="project-card">
               <div style={{ padding: '32px' }}>
-                {project.featured && (
-                  <span className="featured-badge">FEATURED</span>
-                )}
-                <h3 className="heading-4" style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '20px' }}>
+                  {project.featured && (
+                    <span className="featured-badge">FEATURED</span>
+                  )}
+                  <span style={{ 
+                    fontFamily: 'Orbitron, sans-serif',
+                    fontSize: '2rem',
+                    color: 'var(--neon-purple)',
+                    fontWeight: 900,
+                    opacity: 0.3,
+                    marginLeft: 'auto'
+                  }}>
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                
+                <h3 style={{ 
+                  fontFamily: 'Orbitron, sans-serif',
+                  fontSize: '1.5rem', 
+                  color: 'var(--neon-cyan)', 
+                  marginBottom: '8px',
+                  fontWeight: 700,
+                  textTransform: 'uppercase'
+                }}>
                   {project.title}
                 </h3>
-                <p className="caption" style={{ marginBottom: '16px', color: 'var(--brand-primary)' }}>
+                <p style={{ 
+                  color: 'var(--neon-pink)', 
+                  marginBottom: '16px',
+                  fontSize: '0.9rem',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.05em',
+                  fontWeight: 600
+                }}>
                   {project.subtitle}
                 </p>
-                <p className="body-small" style={{ marginBottom: '24px', lineHeight: '1.6' }}>
+                <p className="cyber-text" style={{ marginBottom: '24px', fontSize: '1rem' }}>
                   {project.description}
                 </p>
                 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px' }}>
                   {project.technologies.map((tech) => (
-                    <span key={tech} className="tech-tag">
+                    <span key={tech} className="skill-tag" style={{ fontSize: '0.8rem' }}>
                       {tech}
                     </span>
                   ))}
@@ -64,7 +93,19 @@ const Projects = () => {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="project-link"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        color: 'var(--neon-cyan)',
+                        textDecoration: 'none',
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                        textTransform: 'uppercase',
+                        transition: 'all 0.3s ease'
+                      }}
+                      onMouseEnter={(e) => e.currentTarget.style.textShadow = 'var(--glow-cyan)'}
+                      onMouseLeave={(e) => e.currentTarget.style.textShadow = 'none'}
                     >
                       <Github size={20} />
                       <span>Code</span>
@@ -75,10 +116,22 @@ const Projects = () => {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="project-link"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        color: 'var(--neon-purple)',
+                        textDecoration: 'none',
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                        textTransform: 'uppercase',
+                        transition: 'all 0.3s ease'
+                      }}
+                      onMouseEnter={(e) => e.currentTarget.style.textShadow = 'var(--glow-purple)'}
+                      onMouseLeave={(e) => e.currentTarget.style.textShadow = 'none'}
                     >
                       <ExternalLink size={20} />
-                      <span>Live Demo</span>
+                      <span>Live</span>
                     </a>
                   )}
                 </div>
