@@ -18,13 +18,21 @@ function App() {
       <Contact />
       
       <footer style={{ 
-        background: 'var(--bg-page)', 
+        background: 'rgba(10, 14, 39, 0.8)',
+        backdropFilter: 'blur(10px)',
         padding: '40px 20px', 
         textAlign: 'center',
-        borderTop: '1px solid var(--border-light)'
+        borderTop: '2px solid var(--neon-cyan)',
+        boxShadow: '0 -5px 20px rgba(0, 245, 255, 0.1)'
       }}>
-        <p className="body-small" style={{ color: 'var(--text-secondary)' }}>
-          © 2025 Prasanna S A. Built with React & FastAPI.
+        <p style={{ 
+          fontFamily: 'Orbitron, sans-serif',
+          color: 'var(--text-secondary)', 
+          fontSize: '0.9rem',
+          textTransform: 'uppercase',
+          letterSpacing: '0.1em'
+        }}>
+          <span style={{ color: 'var(--neon-cyan)' }}>©</span> 2025 Prasanna S A <span style={{ color: 'var(--neon-pink)' }}>||</span> Built with <span style={{ color: 'var(--neon-purple)' }}>React & FastAPI</span>
         </p>
       </footer>
     </div>
