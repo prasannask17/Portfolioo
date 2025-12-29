@@ -320,6 +320,19 @@
   .scroll-indicator {
     display: none;
   }
+  
+  /* Mobile Header */
+  .desktop-nav {
+    display: none !important;
+  }
+  
+  .mobile-menu-btn {
+    display: block !important;
+  }
+  
+  .fixed-header nav {
+    padding: 16px 20px !important;
+  }
 }
 
 @media (min-width: 768px) and (max-width: 1199px) {
